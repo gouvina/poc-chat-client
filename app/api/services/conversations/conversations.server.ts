@@ -2,7 +2,7 @@
 import "server-only"
 
 import type { Conversation } from "@/app/types/conversation"
-import { apiFetch } from "@/app/api/server-client"
+import { apiFetch } from "@/app/api/server"
 
 export async function getConversation(
     id: string,

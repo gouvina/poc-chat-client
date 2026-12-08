@@ -2,34 +2,47 @@
 
 import { Document } from "@/app/types/document"
 import { useTranslations } from "next-intl"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 
 type SortColumn = "id" | "page" | "rollNumber" | "score"
+type SortOrder = "ASC" | "DESC"
 
 type DocumentsTableProps = {
     documents: Document[]
+    totalDocuments: number
     selectedDocumentId?: number | null
     onClickDocument?: (document: Document) => void
     isLoading?: boolean
+    hasMore?: boolean
+    onLoadMore?: () => void
 }
 
 export function DocumentsTable({
     documents,
+    totalDocuments,
     selectedDocumentId = null,
     onClickDocument = (_) => { return },
-    isLoading = false
+    isLoading = false,
+    hasMore = false,
+    onLoadMore,
 }: DocumentsTableProps) {
     const t = useTranslations("Documents.Table")
+    const router = useRouter()
+    const pathname = usePathname()
+    const searchParams = useSearchParams()
+
     const [currentPage, setCurrentPage] = useState(1)
     const [pageSize, setPageSize] = useState(1)
-    const [sortColumn, setSortColumn] = useState<SortColumn | null>(null)
-    const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc")
+    const [sortBy, setSortBy] = useState<SortColumn>("id")
+    const [sortOrder, setSortOrder] = useState<SortOrder>("ASC")
 
     const containerRef = useRef<HTMLDivElement>(null)
     const tableHeaderRef = useRef<HTMLTableSectionElement>(null)
     const tableRowRef = useRef<HTMLTableRowElement>(null)
     const paginationRef = useRef<HTMLDivElement>(null)
 
+    // Calculate Page Size
     useEffect(() => {
         const container = containerRef.current
 
@@ -60,61 +73,44 @@ export function DocumentsTable({
 
     useEffect(() => {
         setCurrentPage(1)
-    }, [pageSize])
+    }, [pageSize, totalDocuments])
 
-    const sortedDocuments = [...documents].sort((a, b) => {
-        if (!sortColumn) return 0
 
-        let valueA: number | null
-        let valueB: number | null
+    const loadedPages = Math.ceil(documents.length / pageSize)
 
-        switch (sortColumn) {
-            case "id":
-                valueA = a.id
-                valueB = b.id
-                break
-            case "rollNumber":
-                valueA = a.roll.id
-                valueB = b.roll.id
-                break
-            case "page":
-                valueA = a.page ?? null
-                valueB = b.page ?? null
-                break
-            case "score":
-                valueA = a.score ?? null
-                valueB = b.score ?? null
-                break
+    const totalPages = Math.max(1, Math.ceil(totalDocuments / pageSize))
+
+    useEffect(() => {
+        const prefetchPage = loadedPages - 1
+
+        if (hasMore && currentPage >= prefetchPage && onLoadMore) {
+            onLoadMore()
         }
-
-        if (valueA === null && valueB === null) return 0
-        if (valueA === null) return 1
-        if (valueB === null) return -1
-
-        const comparison = valueA - valueB
-
-        return sortDirection === "asc" ? comparison : -comparison
-    })
-
-    const totalPages = Math.max(1, Math.ceil(sortedDocuments.length / pageSize))
+    }, [currentPage, loadedPages, hasMore, onLoadMore])
 
     const startIndex = (currentPage - 1) * pageSize
-    const paginateDocuments = sortedDocuments.slice(
+    const paginateDocuments = documents.slice(
         startIndex,
         startIndex + pageSize,
     )
 
     const handleColumnSort = (column: SortColumn) => {
-        if (sortColumn === column) {
-            setSortDirection(prev => prev === "asc" ? "desc" : "asc")
-        } else {
-            setSortColumn(column)
-            setSortDirection("asc")
-        }
+        const params = new URLSearchParams(searchParams.toString())
+
+        const nextOrder = sortBy === column && sortOrder === "ASC" ? "DESC" : "ASC"
+
+        setCurrentPage(1)
+        setSortBy(column)
+        setSortOrder(nextOrder)
+        params.set("sortBy", column)
+        params.set("sortOrder", nextOrder)
+
+        const queryString = params.toString()
+        router.push(queryString ? `${pathname}?${queryString}` : pathname)
     }
 
     const SortButton = ({ column }: { column: SortColumn }) => {
-        const isSorted = sortColumn === column
+        const isSorted = sortBy === column
 
         return (
             <button
@@ -138,7 +134,7 @@ export function DocumentsTable({
                         ? "border-b-[#aaaaaa]"
                         : "border-b-[#777777]"
                     }
-                    ${isSorted && sortDirection === "desc"
+                    ${isSorted && sortOrder === "DESC"
                         ? "rotate-180"
                         : ""
                     }
@@ -148,7 +144,7 @@ export function DocumentsTable({
     }
 
     const goToPage = (page: number) => {
-        setCurrentPage(Math.min(Math.max(page, 1), totalPages))
+        setCurrentPage(Math.min(Math.max(page, 1), totalDocuments))
     }
 
     return (
@@ -248,7 +244,7 @@ export function DocumentsTable({
                                 : `${startIndex + 1}-${Math.min(
                                     startIndex + pageSize,
                                     documents.length,
-                                )} ${t('of')} ${documents.length}`}
+                                )} ${t('of')} ${totalDocuments}`}
                         </p>
 
                         <div className="flex items-center gap-1">
