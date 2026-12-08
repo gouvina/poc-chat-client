@@ -1,13 +1,5 @@
-import { apiFetch } from "../client";
-import { Document } from "@/app/types/document"
-
-type DocumentFilters = {
-    text?: string
-    version?: number
-    rollId?: string
-    scoreGt?: number
-    scoreLt?: number
-}
+import { apiFetch } from "@/app/api/client"
+import { DocumentFilters, DocumentResponse } from "./types";
 
 export async function getDocuments(filters?: DocumentFilters) {
     const params = new URLSearchParams()
@@ -18,7 +10,13 @@ export async function getDocuments(filters?: DocumentFilters) {
     if (filters?.scoreGt !== undefined) params.set("scoregt", String(filters.scoreGt))
     if (filters?.scoreLt !== undefined) params.set("scorelt", String(filters.scoreLt))
 
+    if (filters?.sortBy !== undefined) params.set("sortBy", filters.sortBy)
+    if (filters?.sortOrder !== undefined) params.set("sortOrder", filters.sortOrder)
+
+    if (filters?.limit !== undefined) params.set("limit", String(filters.limit))
+    if (filters?.offset !== undefined) params.set("offset", String(filters.offset))
+
     const query = params.toString()
 
-    return apiFetch<Document[]>(`/documents${query ? `?${query}` : ""}`)
+    return apiFetch<DocumentResponse>(`/documents${query ? `?${query}` : ""}`)
 }

@@ -8,3 +8,8 @@ export type Document = {
     text?: string
     roll: Roll
 }
+
+export const DOCUMENT_PAGE_SIZE = 45
+
+export type DocumentSortBy = "id" | "rollNumber" | "page" | "score"
+export type SortOrder = "ASC" | "DESC"
