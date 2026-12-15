@@ -79,17 +79,13 @@ export function QueryInput({ onSubmit }: QueryInputProps) {
                             min-h-12 max-h-[360px]
                             overflow-y-hidden small-scrollbar
                             rounded-2xl
-                            border border-gray-200
-                            bg-white
+                            border border-border
+                            bg-bg-secondary
                             px-5 py-3 pr-20
                             text-sm leading-6
-                            text-gray-900
-                            placeholder:text-gray-400
+                            text-text-primary
+                            placeholder:text-text-placeholder
                             outline-none
-                            dark:border-[#2e2e2e]
-                            dark:bg-[#222222]
-                            dark:text-[#eeeeee]
-                            dark:placeholder:text-[#777777]
                         "
                     />
                     <button
@@ -103,8 +99,8 @@ export function QueryInput({ onSubmit }: QueryInputProps) {
                             ${isQuestionMultiline ? "bottom-3" : "top-1/2 -translate-y-1/2"}
                             rounded-full w-9 h-9
                             text-sm font-medium
-                            bg-blue-500 text-white
-                            hover:bg-blue-600
+                            bg-accent text-text-on-accent
+                            hover:bg-accent-hover
                             disabled:cursor-not-allowed
                             disabled:opacity-40
                         `}
@@ -117,7 +113,7 @@ export function QueryInput({ onSubmit }: QueryInputProps) {
             <div className="absolute left-0 right-0 top-full mt-3">
                 <div className="flex min-w-0 items-start gap-2">
                     <div className="shrink-0">
-                        <div className="flex h-9 items-center rounded-full border border-gray-200 bg-white px-3 dark:border-[#2e2e2e] dark:bg-[#222222]">
+                        <div className="flex h-9 items-center rounded-full border border-border bg-bg-secondary px-3">
                             <input
                                 value={keywordInput}
                                 onChange={(event) => setKeywordInput(event.target.value)}
@@ -126,11 +122,9 @@ export function QueryInput({ onSubmit }: QueryInputProps) {
                                 className="
                                     min-w-0 flex-1
                                     bg-transparent
-                                    text-xs text-gray-700
+                                    text-xs text-text-secondary
                                     outline-none
-                                    placeholder:text-gray-400
-                                    dark:text-[#cccccc]
-                                    dark:placeholder:text-[#777777]
+                                    placeholder:text-text-placeholder
                                 "
                             />
 
@@ -144,13 +138,10 @@ export function QueryInput({ onSubmit }: QueryInputProps) {
                                     items-center justify-center
                                     rounded-full
                                     text-sm leading-none
-                                    text-gray-400
+                                    text-text-tertiary
                                     transition-colors
-                                    hover:bg-gray-100
-                                    hover:text-gray-700
-                                    dark:text-[#888888]
-                                    dark:hover:bg-[#2e2e2e]
-                                    dark:hover:text-[#dddddd]
+                                    hover:bg-hover-strong
+                                    hover:text-text-emphasis
                                     ${keywordInput.trim() ? "opacity-100" : "pointer-events-none opacity-0"}
                                 `}
                             >
@@ -168,10 +159,8 @@ export function QueryInput({ onSubmit }: QueryInputProps) {
                                         className="
                                             flex shrink-0 items-center gap-1.5
                                             rounded-full
-                                            bg-gray-100 px-3 py-1.5
-                                            text-xs text-gray-600
-                                            dark:bg-[#2e2e2e]
-                                            dark:text-[#cccccc]
+                                            bg-bg-tertiary px-3 py-1.5
+                                            text-xs text-text-secondary
                                         "
                                     >
                                         {keyword}
@@ -181,10 +170,8 @@ export function QueryInput({ onSubmit }: QueryInputProps) {
                                             onClick={() => removeKeyword(keyword)}
                                             aria-label={`${t('aria-label.remove')} ${keyword}`}
                                             className="
-                                                text-gray-400
-                                                hover:text-gray-700
-                                                dark:text-[#888888]
-                                                dark:hover:text-[#dddddd]
+                                                text-text-tertiary
+                                                hover:text-text-emphasis
                                             "
                                         >
                                             ×

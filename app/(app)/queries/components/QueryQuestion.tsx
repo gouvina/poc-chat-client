@@ -18,7 +18,7 @@ type QueryQuestionProps = {
 function QuestionLoading() {
     return (
         <div className="flex justify-end">
-            <div className="h-12 w-48 animate-pulse rounded-2xl bg-gray-100 dark:bg-[#282828]" />
+            <div className="h-12 w-48 animate-pulse rounded-2xl bg-bg-muted" />
         </div>
     )
 }
@@ -59,11 +59,10 @@ export function QueryQuestion({
 
         setQuestionWidth(width)
 
-        let frame1: number | undefined
         let frame2: number | undefined
         let finishTimeout: ReturnType<typeof setTimeout> | undefined
 
-        frame1 = requestAnimationFrame(() => {
+        const frame1 = requestAnimationFrame(() => {
             frame2 = requestAnimationFrame(() => {
                 setAnimateQuery(true)
 
@@ -74,7 +73,7 @@ export function QueryQuestion({
         })
 
         return () => {
-            if (frame1 !== undefined) cancelAnimationFrame(frame1)
+            cancelAnimationFrame(frame1)
             if (frame2 !== undefined) cancelAnimationFrame(frame2)
             if (finishTimeout !== undefined) clearTimeout(finishTimeout)
         }
@@ -118,12 +117,10 @@ export function QueryQuestion({
                             className={`
                                 ${newQuery ? "max-w-[100%]" : "max-w-[80%]"}
                                 transition-[width] duration-[300ms] ease-out
-                                rounded-2xl bg-gray-100
+                                rounded-2xl bg-bg-muted
                                 px-5 py-3
                                 text-sm leading-6
-                                text-gray-900
-                                dark:bg-[#282828]
-                                dark:text-[#eeeeee]
+                                text-text-primary
                             `}
                         >
                             {newQuery ? newQuery.question : question}

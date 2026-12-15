@@ -28,7 +28,7 @@ export default function AppLayout({
 
     return (
         <>
-            <div className={`flex h-screen min-w-0 overflow-hidden bg-white dark:bg-[#1c1c1c] ${isAuthenticated ? "" : "pointer-events-none select-none blur-sm"}`}>
+            <div className={`flex h-screen min-w-0 overflow-hidden bg-bg ${isAuthenticated ? "" : "pointer-events-none select-none blur-sm"}`}>
                 <AppSidebar
                     user={user}
                     onLogout={logout}

@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
 
 import { DocumentsTable } from "./components/DocumentsTable"
@@ -23,19 +23,22 @@ export function DocumentsClientPage({ initialDocuments, initialTotal }: Props) {
     const [total, setTotal] = useState(initialTotal)
     const [selectedDocument, setSelectedDocument] = useState<Document | null>(null)
 
-    const nextOffset = useRef(initialDocuments.length)
     const isFetching = useRef(false)
 
     const queryString = searchParams.toString()
 
-    useEffect(() => {
+    // Reset the list when the server sends a new initial result set (e.g. filters changed)
+    const [prevInitial, setPrevInitial] = useState({ initialDocuments, initialTotal })
+    if (prevInitial.initialDocuments !== initialDocuments || prevInitial.initialTotal !== initialTotal) {
+        setPrevInitial({ initialDocuments, initialTotal })
         setDocuments(initialDocuments)
         setTotal(initialTotal)
-        nextOffset.current = initialDocuments.length
-    }, [initialDocuments, initialTotal])
+    }
+
+    const nextOffset = documents.length
 
     const loadMore = useCallback(async () => {
-        if (isFetching.current || nextOffset.current >= total) {
+        if (isFetching.current || nextOffset >= total) {
             return
         }
 
@@ -62,32 +65,31 @@ export function DocumentsClientPage({ initialDocuments, initialTotal }: Props) {
                 sortBy: (params.get("sortBy") || undefined) as DocumentSortBy | undefined,
                 sortOrder: (params.get("sortOrder") || undefined) as SortOrder | undefined,
                 limit: DOCUMENT_PAGE_SIZE,
-                offset: nextOffset.current,
+                offset: nextOffset,
             })
 
             setDocuments(prev => [...prev, ...response.data])
             setTotal(response.total)
-            nextOffset.current += response.data.length
         } catch (error) {
             console.error("Failed to load more documents: ", error)
         } finally {
             isFetching.current = false
         }
-    }, [queryString, total])
+    }, [queryString, total, nextOffset])
 
     const hasMore = documents.length < total
 
     return (
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-white dark:bg-[#1c1c1c]">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-bg">
             <div className={"flex min-h-0 flex-1 flex-col px-6 py-6"}>
                 <DocumentWorkspace document={selectedDocument} onCloseViewer={() => setSelectedDocument(null)} showMetadata={false}>
                     <div className="mb-6 grid grid-cols-[4fr_6fr] items-end gap-6">
                         <div>
-                            <h1 className="text-xl font-semibold text-gray-900 dark:text-[#eeeeee]">
+                            <h1 className="text-xl font-semibold text-text-primary">
                                 {t('title')}
                             </h1>
 
-                            <p className="mt-1 text-gray-500 dark:text-[#888888]">
+                            <p className="mt-1 text-text-tertiary">
                                 {t("subtitle")}
                             </p>
                         </div>

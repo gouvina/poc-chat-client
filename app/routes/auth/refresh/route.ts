@@ -57,7 +57,7 @@ export async function GET(request: NextRequest) {
                 },
                 cache: "no-store",
             })
-        } catch (err) {
+        } catch {
             return redirectToExpired(target)
         }
     }

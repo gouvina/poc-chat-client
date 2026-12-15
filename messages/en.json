@@ -1,4 +1,11 @@
 {
+    "Common": {
+        "Rename": {
+            "placeholder": "Name",
+            "cancel": "Cancel",
+            "save": "Save"
+        }
+    },
     "Register": {
         "title": "Create your account",
         "subtitle": "Register to start chatting.",
@@ -20,7 +27,7 @@
         "password": "Password",
         "signIn": "Sign in",
         "signingIn": "Signing in...",
-        "registerPrompt": "Don&apos;t have an account?",
+        "registerPrompt": "Don't have an account?",
         "register": "Create one",
         "errors": {
             "invalidCredentials": "Invalid email or password.",
@@ -61,12 +68,7 @@
             "messageCreationFail": "User message was not created",
             "messageSendFail": "Failed to send message"
         },
-        "Rename": {
-            "renameConversation": "Rename conversation",
-            "placeholderTitle": "Title",
-            "cancel": "Cancel",
-            "save": "Save"
-        }
+        "renameConversation": "Rename conversation"
     },
     "Documents": {
         "title": "Documents",
@@ -109,6 +111,11 @@
             "sendQuestion": "Send question",
             "addKeyword": "Add keyword",
             "remove": "Remove"
+        },
+        "renameQuery": "Rename query",
+        "errors": {
+            "deleteQueryFail": "Failed to delete query",
+            "renameQueryFail": "Failed to rename query"
         }
     }
 }

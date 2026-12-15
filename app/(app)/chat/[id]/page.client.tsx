@@ -79,14 +79,14 @@ export default function ConversationClientPage({ initialConversation }: Props) {
 
     if (isAuthLoading) {
         return (
-            <div className="flex h-full min-w-0 flex-1 items-center justify-center bg-white text-sm text-gray-400 dark:bg-[#1c1c1c] dark:text-[#888888]">
+            <div className="flex h-full min-w-0 flex-1 items-center justify-center bg-bg text-sm text-text-tertiary">
                 {t('loading')}
             </div>
         );
     }
 
     return (
-        <div className="relative flex h-full min-w-0 flex-1 bg-white dark:bg-[#1c1c1c]">
+        <div className="relative flex h-full min-w-0 flex-1 bg-bg">
             <div ref={messagesContainerRef} className="flex min-h-0 min-w-0 flex-1 overflow-y-auto small-scrollbar">
                 <main className="mx-auto w-[60%] min-w-0">
                     <MessageThread
@@ -98,7 +98,7 @@ export default function ConversationClientPage({ initialConversation }: Props) {
 
                 <div className="pointer-events-none absolute inset-x-0 bottom-0">
                     <div ref={inputContainerRef} className="mx-auto w-[60%] pb-4">
-                        <div className="pointer-events-auto flex items-end gap-2 rounded-xl bg-[#161616] px-4 py-2">
+                        <div className="pointer-events-auto flex items-end gap-2 rounded-xl bg-bg-accent px-4 py-2">
                             <textarea
                                 ref={inputRef}
                                 rows={1}
@@ -130,14 +130,13 @@ export default function ConversationClientPage({ initialConversation }: Props) {
                                     flex-1 resize-none mb-1
                                     bg-transparent pr-2 text-sm outline-none
                                     overflow-y-auto small-scrollbar
-                                    text-gray-800 placeholder-gray-400 
+                                    text-text-secondary placeholder:text-text-placeholder-dim 
                                     disabled:cursor-not-allowed disabled:opacity-60 
-                                    dark:text-[#cccccc] dark:placeholder-[#555555]
                                 "
                             />
 
                             <button
-                                className="rounded-lg bg-blue-500 px-3 py-1 text-sm text-white hover:bg-blue-600 disabled:opacity-40 dark:bg-[#444444] dark:text-[#cccccc] dark:hover:bg-[#4a4a4a]"
+                                className="rounded-lg bg-bg-primary px-3 py-1 text-sm text-text-button hover:bg-bg-primary-hover disabled:opacity-40"
                                 disabled={
                                     !input.trim() ||
                                     isAwaitingAssistant

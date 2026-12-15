@@ -1,4 +1,11 @@
 {
+    "Common": {
+        "Rename": {
+            "placeholder": "Nombre",
+            "cancel": "Cancelar",
+            "save": "Guardar"
+        }
+    },
     "Register": {
         "title": "Crea tu cuenta",
         "subtitle": "Regístrate para comenzar a chatear",
@@ -61,12 +68,7 @@
             "messageCreationFail": "No se pudo crear el mensaje",
             "messageSendFail": "No se pudo enviar el mensaje"
         },
-        "Rename": {
-            "renameConversation": "Cambiar nombre",
-            "placeholderTitle": "Titulo",
-            "cancel": "Cancelar",
-            "save": "Guardar"
-        }
+        "renameConversation": "Cambiar nombre de la conversación"
     },
     "Documents": {
         "title": "Documentos",
@@ -109,6 +111,11 @@
             "sendQuestion": "Enviar pregunta",
             "addKeyword": "Añadir palabra clave",
             "remove": "Remover"
+        },
+        "renameQuery": "Cambiar nombre de la consulta",
+        "errors": {
+            "deleteQueryFail": "No se pudo eliminar la consulta",
+            "renameQueryFail": "No se pudo cambiar el nombre de la consulta"
         }
     }
 }

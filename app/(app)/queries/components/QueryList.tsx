@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { ScrollingText } from "../../../components/layout/ScrollingText"
 import { createPortal } from "react-dom"
-import { RenameModal } from "../../chat/components/RenameConversationModal"
+import { RenameModal } from "@/app/components/global/RenameModal"
 
 function groupQueriesByDate(queries: Query[]) {
     return queries.reduce<Record<string, Query[]>>(
@@ -122,7 +122,7 @@ export function QueryList() {
 
             setQueries((prev) => prev.filter((query) => query.id !== queryId))
         } catch (err) {
-            console.error(t('errors.deleteQQueryFail'), err)
+            console.error(t('errors.deleteQueryFail'), err)
         }
     }
 
@@ -160,11 +160,9 @@ export function QueryList() {
                     className="
                     mb-3 flex w-full shrink-0 items-center
                     rounded-lg px-3 py-2
-                    text-sm text-gray-700
+                    text-sm text-text-secondary
                     transition-colors
-                    hover:bg-gray-100
-                    dark:text-[#cccccc]
-                    dark:hover:bg-[#222222]
+                    hover:bg-hover-subtle
                 "
                 >
                     <span className="mr-2 text-base leading-none">+</span>
@@ -173,12 +171,12 @@ export function QueryList() {
 
                 <div ref={queryListRef} className="min-h-0 flex-1 overflow-y-auto small-scrollbar">
                     {isLoading ? (
-                        <div className="px-3 py-2 text-sm text-gray-400">
+                        <div className="px-3 py-2 text-sm text-text-muted">
                             {t('loading')}
                         </div>
                     ) : Object.entries(queriesByDate).map(([date, queries]) => (
                         <div key={date} className="mb-4">
-                            <p className="mb-1 mt-2 text-xs text-gray-400 dark:text-[#666666]">
+                            <p className="mb-1 mt-2 text-xs text-text-faint">
                                 {date}
                             </p>
                             {queries.map((query) => (
@@ -190,8 +188,8 @@ export function QueryList() {
                                     className={`
                                         group flex items-center gap-0.5 rounded-md transition-colors
                                         ${pathname === `/queries/${query.id}`
-                                            ? "bg-gray-200 dark:bg-[#2a2a2a]"
-                                            : "hover:bg-gray-100 dark:hover:bg-[#222222]"
+                                            ? "bg-bg-accent-light"
+                                            : "hover:bg-hover-subtle"
                                         }
                                     `}
                                 >
@@ -207,8 +205,8 @@ export function QueryList() {
                                             text-left text-sm group-hover:pr-1
                                             transition-colors
                                             ${pathname === `/queries/${query.id}`
-                                                ? "text-gray-900 dark:text-[#eeeeee]"
-                                                : "text-gray-600 dark:text-[#aaaaaa]"
+                                                ? "text-text-primary"
+                                                : "text-text-accent"
                                             }
                                         `}
                                     >
@@ -245,11 +243,10 @@ export function QueryList() {
                                             }}
                                             className="
                                                 flex h-8 w-0 items-center justify-center
-                                                rounded-md text-gray-500
+                                                rounded-md text-text-tertiary
                                                 opacity-0 transition-opacity
                                                 group-hover:opacity-100 group-hover:w-8
-                                                hover:text-gray-700
-                                                dark:text-[#888888] dark:hover:text-[#dddddd]
+                                                hover:text-text-emphasis
                                             "
                                         >
                                             <svg
@@ -276,7 +273,7 @@ export function QueryList() {
                     <div
                         role="menu"
                         data-query-menu
-                        className="fixed z-[200] w-40 rounded-md border border-gray-200 bg-white py-1 shadow-lg dark:border-[#2e2e2e] dark:bg-[#222222]"
+                        className="fixed z-[200] w-40 rounded-md border border-border bg-bg-secondary py-1 shadow-lg"
                         style={{
                             top: menuPosition.top,
                             left: menuPosition.left
@@ -285,7 +282,7 @@ export function QueryList() {
                         <button
                             type="button"
                             role="menuitem"
-                            className="w-full px-3 py-2 text-left text-sm text-gray-800 hover:bg-gray-100 dark:text-[#e0e0e0] dark:hover:bg-[#2a2a2a]"
+                            className="w-full px-3 py-2 text-left text-sm text-text-input hover:bg-hover"
                             onClick={() => {
                                 const query = queries.find(
                                     (query) => query.id === queryMenuOpenId
@@ -306,7 +303,7 @@ export function QueryList() {
                         <button
                             type="button"
                             role="menuitem"
-                            className="w-full px-3 py-2 text-left text-sm text-red-600 hover:bg-gray-100 dark:text-red-400 dark:hover:bg-[#2a2a2a]"
+                            className="w-full px-3 py-2 text-left text-sm text-error hover:bg-hover"
                             onClick={() => {
                                 setQueryMenuOpenId(null)
                                 setMenuPosition(null)
@@ -322,6 +319,7 @@ export function QueryList() {
 
             {renameQueryId && (
                 <RenameModal
+                    title={t("renameQuery")}
                     name={renameName}
                     onChangeName={setRenameName}
                     onSave={(() => void renameQuery(renameName))}

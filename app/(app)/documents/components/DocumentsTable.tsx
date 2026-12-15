@@ -18,11 +18,50 @@ type DocumentsTableProps = {
     onLoadMore?: () => void
 }
 
+type SortButtonProps = {
+    isSorted: boolean
+    sortOrder: SortOrder
+    label: string
+    onSort: () => void
+}
+
+function SortButton({ isSorted, sortOrder, label, onSort }: SortButtonProps) {
+    return (
+        <button
+            type="button"
+            onClick={onSort}
+            aria-label={label}
+            className={`
+                ml-1 inline-flex h-4 w-4 items-center justify-center
+                transition-opacity
+                ${isSorted
+                    ? "opacity-100"
+                    : "opacity-0 group-hover:opacity-100"
+                }
+            `}
+        >
+            <span className={`
+                block h-0 w-0
+                border-l-[4px] border-r-[4px] border-l-transparent border-r-transparent
+                border-b-[5px]
+                ${isSorted
+                    ? "border-b-sort-active"
+                    : "border-b-sort-idle"
+                }
+                ${isSorted && sortOrder === "DESC"
+                    ? "rotate-180"
+                    : ""
+                }
+            `} />
+        </button>
+    )
+}
+
 export function DocumentsTable({
     documents,
     totalDocuments,
     selectedDocumentId = null,
-    onClickDocument = (_) => { return },
+    onClickDocument = () => {},
     isLoading = false,
     hasMore = false,
     onLoadMore,
@@ -71,10 +110,12 @@ export function DocumentsTable({
         return () => observer.disconnect()
     }, [documents, isLoading])
 
-    useEffect(() => {
+    // Reset to the first page when the page size or the result set changes
+    const [pageResetDeps, setPageResetDeps] = useState({ pageSize, totalDocuments })
+    if (pageResetDeps.pageSize !== pageSize || pageResetDeps.totalDocuments !== totalDocuments) {
+        setPageResetDeps({ pageSize, totalDocuments })
         setCurrentPage(1)
-    }, [pageSize, totalDocuments])
-
+    }
 
     const loadedPages = Math.ceil(documents.length / pageSize)
 
@@ -109,123 +150,96 @@ export function DocumentsTable({
         router.push(queryString ? `${pathname}?${queryString}` : pathname)
     }
 
-    const SortButton = ({ column }: { column: SortColumn }) => {
-        const isSorted = sortBy === column
-
-        return (
-            <button
-                type="button"
-                onClick={() => handleColumnSort(column)}
-                aria-label={`${t('sortBy')} ${t(`rowHeaders.${column}`)}`}
-                className={`
-                    ml-1 inline-flex h-4 w-4 items-center justify-center
-                    transition-opacity
-                    ${isSorted
-                        ? "opacity-100"
-                        : "opacity-0 group-hover:opacity-100"
-                    }
-                `}
-            >
-                <span className={`
-                    block h-0 w-0
-                    border-l-[4px] border-r-[4px] border-l-transparent border-r-transparent
-                    border-b-[5px]
-                    ${isSorted
-                        ? "border-b-[#aaaaaa]"
-                        : "border-b-[#777777]"
-                    }
-                    ${isSorted && sortOrder === "DESC"
-                        ? "rotate-180"
-                        : ""
-                    }
-                `} />
-            </button>
-        )
-    }
+    const sortButtonProps = (column: SortColumn): SortButtonProps => ({
+        isSorted: sortBy === column,
+        sortOrder,
+        label: `${t('sortBy')} ${t(`rowHeaders.${column}`)}`,
+        onSort: () => handleColumnSort(column),
+    })
 
     const goToPage = (page: number) => {
-        setCurrentPage(Math.min(Math.max(page, 1), totalDocuments))
+        setCurrentPage(Math.min(Math.max(page, 1), totalPages))
     }
 
     return (
         <div ref={containerRef} className="flex h-full min-h-0 w-full flex-col">
             {isLoading ? (
-                <div className="flex min-h-40 flex-1 items-center justify-center rounded-lg border border-gray-200 dark:border-[#2e2e2e]">
-                    <div className="flex item-center gap-3 text-sm text-gray-400 dark:text-[#888888]">
-                        <div className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-gray-300 border-t-gray-600 dark:border-[#444444] dark:border-t-[#aaaaaa]" />
+                <div className="flex min-h-40 flex-1 items-center justify-center rounded-lg border border-border">
+                    <div className="flex item-center gap-3 text-sm text-text-tertiary">
+                        <div className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-border-strong border-t-border-spinner" />
                         <span>{t('loading')}</span>
                     </div>
                 </div>
             ) : (
                 <>
                     {/* Table */}
-                    <div className="w-full overflow-x-auto small-scrollbar rounded-lg border border-gray-200 dark:border-[#2e2e2e]">
+                    <div className="w-full overflow-x-auto small-scrollbar rounded-lg border border-border">
                         <table className="w-full whitespace-nowrap text-left text-sm">
-                            <thead ref={tableHeaderRef} className="bg-gray-50 dark:bg-[#2e2e2e]">
+                            <thead ref={tableHeaderRef} className="bg-bg-tertiary">
                                 <tr>
-                                    <th className="group px-4 py-3 font-medium text-gray-600 dark:text-[#aaaaaa]">
+                                    <th className="group px-4 py-3 font-medium text-text-accent">
                                         <div className="flex items-center">
                                             {t('rowHeaders.id')}
-                                            <SortButton column="id" />
+                                            <SortButton {...sortButtonProps("id")} />
                                         </div>
                                     </th >
-                                    <th className="group px-4 py-3 font-medium text-gray-600 dark:text-[#aaaaaa]">
+                                    <th className="group px-4 py-3 font-medium text-text-accent">
                                         <div className="flex items-center">
                                             {t('rowHeaders.rollNumber')}
-                                            <SortButton column="rollNumber" />
+                                            <SortButton {...sortButtonProps("rollNumber")} />
                                         </div>
                                     </th>
-                                    <th className="group px-4 py-3 font-medium text-gray-600 dark:text-[#aaaaaa]">
+                                    <th className="group px-4 py-3 font-medium text-text-accent">
                                         <div className="flex items-center">
                                             {t('rowHeaders.page')}
-                                            <SortButton column="page" />
+                                            <SortButton {...sortButtonProps("page")} />
                                         </div>
                                     </th>
-                                    <th className="px-4 py-3 font-medium text-gray-600 dark:text-[#aaaaaa]">
+                                    <th className="px-4 py-3 font-medium text-text-accent">
                                         {t('rowHeaders.version')}
                                     </th>
-                                    <th className="group px-4 py-3 font-medium text-gray-600 dark:text-[#aaaaaa]">
+                                    <th className="group px-4 py-3 font-medium text-text-accent">
                                         <div className="flex items-center">
                                             {t('rowHeaders.score')}
-                                            <SortButton column="score" />
+                                            <SortButton {...sortButtonProps("score")} />
                                         </div>
                                     </th>
-                                    <th className="px-4 py-3 font-medium text-gray-600 dark:text-[#aaaaaa]">
+                                    <th className="px-4 py-3 font-medium text-text-accent">
                                         {t('rowHeaders.rollName')}
                                     </th>
-                                    <th className="px-4 py-3 font-medium text-gray-600 dark:text-[#aaaaaa]">
+                                    <th className="px-4 py-3 font-medium text-text-accent">
                                         {t('rowHeaders.text')}
                                     </th>
                                 </tr >
                             </thead >
 
-                            <tbody className="divide-y divide-gray-100 dark:divide-[#2e2e2e]">
+                            <tbody className="divide-y divide-border">
                                 {paginateDocuments.map((document, index) => (
                                     <tr
                                         key={document.id}
                                         ref={index === 0 ? tableRowRef : undefined}
-                                        className={`${document.id === selectedDocumentId ? "bg-gray-200 dark:bg-[#2a2a2a] dark:hover:bg[#2a2a2a]" : "hover:bg-gray-50 dark:hover:bg-[#222222]"}`}
+                                        className={`${document.id === selectedDocumentId ? "bg-bg-accent-light" : "hover:bg-hover-subtle"}`}
                                         onClick={() => onClickDocument(document)}
                                     >
-                                        <td className="px-4 py-3 text-gray-800 dark:text-[#dddddd]">
+                                        <td className="px-4 py-3 text-text-emphasis">
                                             {document.id}
                                         </td>
-                                        <td className="px-4 py-3 text-gray-600 dark:text-[#aaaaaa]">
+                                        <td className="px-4 py-3 text-text-accent">
                                             {document.roll.id}
                                         </td>
-                                        <td className="px-4 py-3 text-gray-600 dark:text-[#aaaaaa]">
+                                        <td className="px-4 py-3 text-text-accent">
                                             {document.page ?? "—"}
                                         </td>
-                                        <td className="px-4 py-3 text-gray-600 dark:text-[#aaaaaa]">
+                                        <td className="px-4 py-3 text-text-accent">
                                             {document.version ?? "—"}
                                         </td>
-                                        <td className="px-4 py-3 text-gray-600 dark:text-[#aaaaaa]">
+                                        <td className="px-4 py-3 text-text-accent">
                                             {document.score ?? "—"}
                                         </td>
-                                        <td className="px-4 py-3 text-gray-600 dark:text-[#aaaaaa]">
+                                        <td className="px-4 py-3 text-text-accent">
                                             {document.roll?.name ?? "—"}
                                         </td>
-                                        <td className="max-w-md px-4 py-3 text-gray-600 dark:text-[#aaaaaa]">
+                                        <td className="max-w-md px-4 py-3 text-text-accent">
                                             <p className="truncate">
                                                 {document.text ?? "—"}
                                             </p>
@@ -238,7 +252,7 @@ export function DocumentsTable({
 
                     {/* Pagination Controls */}
                     <div ref={paginationRef} className="mt-3 flex shrink-0 items-center justify-between">
-                        <p className="text-xs text-gray-400 dark:text-[#777777]">
+                        <p className="text-xs text-text-placeholder">
                             {documents.length === 0
                                 ? t('noDocuments')
                                 : `${startIndex + 1}-${Math.min(
@@ -252,12 +266,12 @@ export function DocumentsTable({
                                 type="button"
                                 onClick={() => goToPage(currentPage - 1)}
                                 disabled={currentPage === 1}
-                                className="rounded-md px-2.5 py-1.5 text-xs text-gray-600 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-[#aaaaaa] dark:hover:bg-[#222222]"
+                                className="rounded-md px-2.5 py-1.5 text-xs text-text-accent hover:bg-hover-subtle disabled:cursor-not-allowed disabled:opacity-40"
                             >
                                 {t('previous')}
                             </button>
 
-                            <span className="px-2 text-xs text-gray-500 dark:text-[#888888]">
+                            <span className="px-2 text-xs text-text-tertiary">
                                 {currentPage} / {totalPages}
                             </span>
 
@@ -265,7 +279,7 @@ export function DocumentsTable({
                                 type="button"
                                 onClick={() => goToPage(currentPage + 1)}
                                 disabled={currentPage === totalPages}
-                                className="rounded-md px-2.5 py-1.5 text-xs text-gray-600 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-[#aaaaaa] dark:hover:bg-[#222222]"
+                                className="rounded-md px-2.5 py-1.5 text-xs text-text-accent hover:bg-hover-subtle disabled:cursor-not-allowed disabled:opacity-40"
                             >
                                 {t('next')}
                             </button>

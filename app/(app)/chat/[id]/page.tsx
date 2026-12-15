@@ -20,16 +20,10 @@ export default async function ConversationPage({ params, searchParams }: Props) 
         return null
     }
 
+    let conversation: Awaited<ReturnType<typeof getConversation>>
+
     try {
-        const conversation = await getConversation(id)
-
-
-        return (
-            <ConversationClientPage
-                key={id}
-                initialConversation={conversation}
-            />
-        )
+        conversation = await getConversation(id)
     } catch (error) {
         if (
             error instanceof ApiError &&
@@ -40,4 +34,11 @@ export default async function ConversationPage({ params, searchParams }: Props) 
 
         throw error
     }
+
+    return (
+        <ConversationClientPage
+            key={id}
+            initialConversation={conversation}
+        />
+    )
 }

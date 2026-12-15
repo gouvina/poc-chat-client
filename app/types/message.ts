@@ -1,5 +1,3 @@
-import { Conversation } from "./conversation";
-
 export enum SenderType {
   USER = "USER",
   ASSISTANT = "ASSISTANT",
