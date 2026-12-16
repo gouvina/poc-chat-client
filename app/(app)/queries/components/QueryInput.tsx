@@ -105,7 +105,7 @@ export function QueryInput({ onSubmit }: QueryInputProps) {
                             disabled:opacity-40
                         `}
                     >
-                        <span className="-translate-y-0.5">↑</span>
+                        <span className="leading-none -translate-y-0.5 translate-x-[1.5px]">↑</span>
                     </button>
                 </div>
             </div>

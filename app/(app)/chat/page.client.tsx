@@ -84,7 +84,7 @@ export default function ChatClientPage() {
                         disabled={!input.trim() || isSending}
                         onClick={sendMessage}
                     >
-                        <span className="-translate-y-0.5">↑</span>
+                        <span className="leading-none -translate-y-0.5 translate-x-[1.5px]">↑</span>
                     </button>
                 </div>
             </div>
