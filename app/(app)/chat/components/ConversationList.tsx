@@ -217,7 +217,7 @@ export function ConversationList() {
         <button
           type="button"
           onClick={handleNewConversation}
-          className="mb-2 w-full rounded-md border border-border bg-bg-secondary px-3 py-2 text-left text-sm text-text-soft hover:bg-hover"
+          className="mb-2 w-full rounded-md border border-border-action bg-bg-action px-3 py-2 text-left text-sm text-text-action hover:bg-bg-action-hover"
         >
           {`+ ${t('newChat')}`}
         </button>

@@ -213,7 +213,7 @@ export function DocumentsTable({
                                 </tr >
                             </thead >
 
-                            <tbody className="divide-y divide-border">
+                            <tbody className="divide-y divide-border bg-bg-table">
                                 {paginateDocuments.map((document, index) => (
                                     <tr
                                         key={document.id}

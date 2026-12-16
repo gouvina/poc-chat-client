@@ -159,10 +159,10 @@ export function QueryList() {
                     onClick={handleNewQuery}
                     className="
                     mb-3 flex w-full shrink-0 items-center
-                    rounded-lg px-3 py-2
-                    text-sm text-text-secondary
+                    rounded-lg border border-border-action bg-bg-action px-3 py-2
+                    text-sm text-text-action
                     transition-colors
-                    hover:bg-hover-subtle
+                    hover:bg-bg-action-hover
                 "
                 >
                     <span className="mr-2 text-base leading-none">+</span>

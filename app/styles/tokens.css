@@ -2,88 +2,88 @@
  * Color tokens. Every color in the client comes from here.
  * Each token is exposed as a Tailwind color in globals.css (@theme inline),
  * so `--bg-secondary` is used as `bg-bg-secondary`, `--border` as `border-border`, etc.
- *
- * Dark values are the source of truth. Light values are best-effort and will be revisited
- * in the light-mode refactor.
  */
 
 /*
- * Page background and text behind the app. These follow the OS color scheme,
- * not the .dark class, to keep the current look; most screens cover them.
+ * Page background and text behind the app. Like every other token, these follow
+ * the app's own theme (the .dark class), not the OS color scheme.
  */
 :root {
-    --background: #ffffff;
-    --foreground: #171717;
+    --background: #f0eeea;
+    --foreground: #1f1c19;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
-    }
+.dark {
+    --background: #1c1c1c;
+    --foreground: #ededed;
 }
 
 :root {
     /* Backgrounds */
-    --bg: #ffffff;
-    --bg-secondary: #ffffff;
-    --bg-tertiary: oklch(98.5% 0.002 247.839);
-    --bg-accent: oklch(98.5% 0.002 247.839);
-    --bg-accent-light: oklch(92.8% 0.006 264.531);
-    --bg-input: #ffffff;
-    --bg-field: oklch(96.7% 0.003 264.542);
-    --bg-muted: oklch(96.7% 0.003 264.542);
-    --bg-panel: #ffffff;
-    --bg-raised: oklch(96.7% 0.003 264.542);
-    --bg-control: oklch(98.5% 0.002 247.839);
-    --bg-chip: oklch(92.8% 0.006 264.531 / 0.2);
-    --bg-primary: oklch(62.3% 0.214 259.815);
-    --bg-primary-hover: oklch(54.6% 0.245 262.881);
-    --bg-loader: oklch(70.7% 0.022 261.325);
-    --bg-toggle: oklch(87.2% 0.01 258.338);
+    --bg: #f0eeea;
+    --bg-secondary: #e2ded7;
+    --bg-tertiary: #e9e6e1;
+    --bg-accent: #e5e2dc;
+    --bg-accent-light: #d0cac0;
+    --bg-input: #fdfcfb;
+    --bg-field: #faf9f7;
+    --bg-muted: #ddd8d0;
+    --bg-panel: #faf9f7;
+    --bg-raised: #e0dcd5;
+    --bg-control: #d9d4cc;
+    --bg-chip: rgb(41 37 36 / 0.05);
+    --bg-primary: #45403a;
+    --bg-primary-hover: #36322d;
+    --bg-loader: #9a948b;
+    --bg-toggle: #cbc5bc;
     --bg-knob: #ffffff;
+    --bg-table: #f4f2ef;
+    --bg-action: #d3ccc1;
+    --bg-action-hover: #c9c1b5;
     --overlay: rgb(0 0 0 / 0.45);
     --overlay-strong: rgb(0 0 0 / 0.5);
 
     /* Hover backgrounds */
-    --hover: oklch(96.7% 0.003 264.542);
-    --hover-subtle: oklch(96.7% 0.003 264.542);
-    --hover-muted: oklch(96.7% 0.003 264.542);
-    --hover-strong: oklch(96.7% 0.003 264.542);
-    --hover-raised: oklch(96.7% 0.003 264.542);
-    --hover-chip: oklch(92.8% 0.006 264.531 / 0.6);
+    --hover: #d8d3cb;
+    --hover-subtle: #dcd8d1;
+    --hover-muted: #e6e3dd;
+    --hover-strong: #e1ddd6;
+    --hover-raised: #cfc9c0;
+    --hover-chip: rgb(41 37 36 / 0.1);
 
     /* Borders */
-    --border: oklch(92.8% 0.006 264.531);
-    --border-input: oklch(92.8% 0.006 264.531);
-    --border-subtle: oklch(92.8% 0.006 264.531);
-    --border-raised: oklch(92.8% 0.006 264.531);
-    --border-strong: oklch(87.2% 0.01 258.338);
-    --border-chip: oklch(87.2% 0.01 258.338 / 0.5);
-    --border-chip-hover: oklch(87.2% 0.01 258.338 / 0.5);
+    --border: #d6d1c9;
+    --border-input: #cac4bb;
+    --border-subtle: #dcd8d1;
+    --border-raised: #d1cbc2;
+    --border-strong: #b8b1a6;
+    --border-chip: rgb(41 37 36 / 0.12);
+    --border-chip-hover: rgb(41 37 36 / 0.2);
+    --border-action: #bfb7aa;
     --border-focus: oklch(62.3% 0.214 259.815);
-    --border-focus-subtle: oklch(87.2% 0.01 258.338);
-    --border-spinner: oklch(44.6% 0.03 256.802);
-    --sort-active: #aaaaaa;
-    --sort-idle: #777777;
+    --border-focus-subtle: #a59e94;
+    --border-spinner: #57514a;
+    --sort-active: #45403a;
+    --sort-idle: #a39c92;
 
     /* Text */
-    --text-primary: oklch(21% 0.034 264.665);
-    --text-on-primary: #ffffff;
-    --text-button: #ffffff;
-    --text-bubble: oklch(21% 0.034 264.665);
-    --text-input: oklch(21% 0.034 264.665);
-    --text-emphasis: oklch(27.8% 0.033 256.848);
-    --text-hint: oklch(70.7% 0.022 261.325);
-    --text-secondary: oklch(37.3% 0.034 259.733);
+    --text-primary: #1f1c19;
+    --text-on-primary: #f7f5f2;
+    --text-action: #2f2a25;
+    --text-button: #f7f5f2;
+    --text-bubble: #2a2622;
+    --text-input: #1f1c19;
+    --text-emphasis: #26221e;
+    --text-hint: #6a645c;
+    --text-secondary: #3b3631;
     --text-link: oklch(54.6% 0.245 262.881);
-    --text-soft: oklch(44.6% 0.03 256.802);
-    --text-accent: oklch(44.6% 0.03 256.802);
-    --text-tertiary: oklch(55.1% 0.027 264.364);
-    --text-placeholder: oklch(70.7% 0.022 261.325);
-    --text-placeholder-dim: oklch(70.7% 0.022 261.325);
-    --text-faint: oklch(70.7% 0.022 261.325);
-    --text-muted: oklch(70.7% 0.022 261.325);
+    --text-soft: #47413b;
+    --text-accent: #524c45;
+    --text-tertiary: #6a645c;
+    --text-placeholder: #857e75;
+    --text-placeholder-dim: #8f887f;
+    --text-faint: #6b655d;
+    --text-muted: #6b655d;
 
     /* Accent (same in both themes) */
     --accent: oklch(62.3% 0.214 259.815);
@@ -91,11 +91,11 @@
     --text-on-accent: #ffffff;
 
     /* Status */
-    --error: oklch(57.7% 0.245 27.325);
+    --error: #c81e1e;
 
     /* Scrollbar */
-    --scrollbar-thumb: #d1d5db;
-    --scrollbar-thumb-hover: #9ca3af;
+    --scrollbar-thumb: #c6c0b7;
+    --scrollbar-thumb-hover: #9a948b;
 }
 
 .dark {
@@ -117,6 +117,9 @@
     --bg-loader: #cecece;
     --bg-toggle: #555555;
     --bg-knob: #ffffff;
+    --bg-table: #1c1c1c;
+    --bg-action: #222222;
+    --bg-action-hover: #2a2a2a;
     --overlay: rgb(0 0 0 / 0.45);
     --overlay-strong: rgb(0 0 0 / 0.5);
 
@@ -136,6 +139,7 @@
     --border-strong: #444444;
     --border-chip: #ffffff0a;
     --border-chip-hover: #ffffff15;
+    --border-action: #2e2e2e;
     --border-focus: #555555;
     --border-focus-subtle: oklch(87.2% 0.01 258.338);
     --border-spinner: #aaaaaa;
@@ -145,6 +149,7 @@
     /* Text */
     --text-primary: #eeeeee;
     --text-on-primary: #f1f1f1;
+    --text-action: oklch(87.2% 0.01 258.338);
     --text-button: #cccccc;
     --text-bubble: #d4d4d4;
     --text-input: #e0e0e0;

@@ -22,6 +22,11 @@
   --color-bg-loader: var(--bg-loader);
   --color-bg-toggle: var(--bg-toggle);
   --color-bg-knob: var(--bg-knob);
+  --color-bg-table: var(--bg-table);
+  --color-bg-action: var(--bg-action);
+  --color-bg-action-hover: var(--bg-action-hover);
+  --color-border-action: var(--border-action);
+  --color-text-action: var(--text-action);
   --color-overlay: var(--overlay);
   --color-overlay-strong: var(--overlay-strong);
 
