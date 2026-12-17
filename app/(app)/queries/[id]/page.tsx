@@ -15,15 +15,10 @@ export default async function QueryPage({ params, searchParams }: Props) {
         return null
     }
 
-    try {
-        const query = await getQuery(id)
+    let query: Awaited<ReturnType<typeof getQuery>>
 
-        return (
-            <QueryClientPage
-                key={id}
-                initialQuery={query}
-            />
-        )
+    try {
+        query = await getQuery(id)
     } catch (error) {
         if (
             error instanceof ApiError &&
@@ -31,5 +26,14 @@ export default async function QueryPage({ params, searchParams }: Props) {
         ) {
             redirect("/queries")
         }
+
+        throw error
     }
+
+    return (
+        <QueryClientPage
+            key={id}
+            initialQuery={query}
+        />
+    )
 }

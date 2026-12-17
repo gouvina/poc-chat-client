@@ -36,22 +36,22 @@ export function LoginModal() {
 
   return (
     <div
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-[200] flex items-center justify-center bg-overlay-strong p-4"
       role="presentation"
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="login-title"
-        className="w-full max-w-sm rounded-lg border border-gray-200 bg-white p-5 shadow-xl dark:border-[#2e2e2e] dark:bg-[#222222]"
+        className="w-full max-w-sm rounded-lg border border-border bg-bg-secondary p-5 shadow-xl"
       >
         <h1
           id="login-title"
-          className="text-lg font-medium text-gray-900 dark:text-[#eeeeee]"
+          className="text-lg font-medium text-text-primary"
         >
           {t('title')}
         </h1>
-        <p className="mt-1 text-sm text-gray-500 dark:text-[#888888]">
+        <p className="mt-1 text-sm text-text-tertiary">
           {t('subtitle')}
         </p>
 
@@ -59,7 +59,7 @@ export function LoginModal() {
           <div>
             <label
               htmlFor="login-email"
-              className="mb-1 block text-xs font-medium text-gray-600 dark:text-[#aaaaaa]"
+              className="mb-1 block text-xs font-medium text-text-accent"
             >
               {t('email')}
             </label>
@@ -68,7 +68,7 @@ export function LoginModal() {
               autoFocus
               required
               autoComplete="email"
-              className="w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500 dark:border-[#3a3a3a] dark:bg-[#1a1a1a] dark:text-[#e0e0e0] dark:focus:border-[#555555]"
+              className="w-full rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-input outline-none focus:border-border-focus"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
             />
@@ -77,7 +77,7 @@ export function LoginModal() {
           <div>
             <label
               htmlFor="login-password"
-              className="mb-1 block text-xs font-medium text-gray-600 dark:text-[#aaaaaa]"
+              className="mb-1 block text-xs font-medium text-text-accent"
             >
               {t('password')}
             </label>
@@ -86,14 +86,14 @@ export function LoginModal() {
               type="password"
               required
               autoComplete="current-password"
-              className="w-full rounded-md border border-gray-200 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-blue-500 dark:border-[#3a3a3a] dark:bg-[#1a1a1a] dark:text-[#e0e0e0] dark:focus:border-[#555555]"
+              className="w-full rounded-md border border-border-input bg-bg-input px-3 py-2 text-sm text-text-input outline-none focus:border-border-focus"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
             />
           </div>
 
           {error ? (
-            <p className="text-sm text-red-600 dark:text-red-400" role="alert">
+            <p className="text-sm text-error" role="alert">
               {error}
             </p>
           ) : null}
@@ -101,17 +101,17 @@ export function LoginModal() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-md bg-blue-500 px-3 py-2 text-sm font-medium text-white hover:bg-blue-600 disabled:opacity-60 dark:bg-[#444444] dark:hover:bg-[#4a4a4a]"
+            className="w-full rounded-md bg-bg-primary px-3 py-2 text-sm font-medium text-text-on-accent hover:bg-bg-primary-hover disabled:opacity-60"
           >
             {isSubmitting ? t('signingIn') : t('signIn')}
           </button>
         </form>
 
-        <p className="mt-4 text-center text-sm text-gray-500 dark:text-[#888888]">
+        <p className="mt-4 text-center text-sm text-text-tertiary">
           {t('registerPrompt')}{" "}
           <Link
             href="/register"
-            className="font-medium text-blue-600 hover:underline dark:text-[#cccccc]"
+            className="font-medium text-text-link hover:underline"
           >
             {t('register')}
           </Link>

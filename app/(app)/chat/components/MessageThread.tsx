@@ -21,7 +21,7 @@ export function MessageThread({
     <div className="flex-1 overflow-y-auto p-4">
       {sortedMessages.length === 0 ? (
         <div className="flex h-full items-center justify-center">
-          <p className="text-base text-gray-400 dark:text-[#dddddd]">
+          <p className="text-base text-text-hint">
             {emptyHint ?? t('emptyMessageHint')}
           </p>
         </div>
@@ -32,8 +32,8 @@ export function MessageThread({
               <div className={`
                   max-w-[75%] break-words rounded-2xl px-4 py-2
                   ${message.sender === SenderType.USER
-                  ? "text-sm bg-blue-500 text-white dark:bg-[#444444] dark:text-[#f1f1f1]"
-                  : "border border-gray-200 bg-gray-100 text-sm text-gray-900 dark:border-[#212121] dark:bg-[#161616] dark:text-[#d4d4d4]"
+                  ? "text-sm bg-bg-primary text-text-on-primary"
+                  : "border border-border-subtle bg-bg-accent text-sm text-text-bubble"
                 }
                 `}>
                 {message.content}
@@ -43,7 +43,7 @@ export function MessageThread({
           )}
           {isAwaitingAssistant ? (
             <div className="flex justify-start">
-              <div className="animate-pulse rounded-2xl border border-gray-200 bg-gray-100 px-4 py-2 text-sm text-gray-500 dark:border-[#2e2e2e] dark:bg-[#161616] dark:text-[#888888]">
+              <div className="animate-pulse rounded-2xl border border-border bg-bg-accent px-4 py-2 text-sm text-text-tertiary">
                 …
               </div>
             </div>

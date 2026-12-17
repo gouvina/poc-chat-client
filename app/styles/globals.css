@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@variant dark (&:where(.dark, .dark *));
+
+/* Every color token in tokens.css is exposed here as a Tailwind color. */
+@theme inline {
+  /* Backgrounds */
+  --color-bg: var(--bg);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  --color-bg-accent: var(--bg-accent);
+  --color-bg-accent-light: var(--bg-accent-light);
+  --color-bg-input: var(--bg-input);
+  --color-bg-field: var(--bg-field);
+  --color-bg-muted: var(--bg-muted);
+  --color-bg-panel: var(--bg-panel);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-control: var(--bg-control);
+  --color-bg-chip: var(--bg-chip);
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-primary-hover: var(--bg-primary-hover);
+  --color-bg-loader: var(--bg-loader);
+  --color-bg-toggle: var(--bg-toggle);
+  --color-bg-knob: var(--bg-knob);
+  --color-bg-table: var(--bg-table);
+  --color-bg-action: var(--bg-action);
+  --color-bg-action-hover: var(--bg-action-hover);
+  --color-border-action: var(--border-action);
+  --color-text-action: var(--text-action);
+  --color-overlay: var(--overlay);
+  --color-overlay-strong: var(--overlay-strong);
+
+  /* Hover backgrounds */
+  --color-hover: var(--hover);
+  --color-hover-subtle: var(--hover-subtle);
+  --color-hover-muted: var(--hover-muted);
+  --color-hover-strong: var(--hover-strong);
+  --color-hover-raised: var(--hover-raised);
+  --color-hover-chip: var(--hover-chip);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-border-input: var(--border-input);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-raised: var(--border-raised);
+  --color-border-strong: var(--border-strong);
+  --color-border-chip: var(--border-chip);
+  --color-border-chip-hover: var(--border-chip-hover);
+  --color-border-focus: var(--border-focus);
+  --color-border-focus-subtle: var(--border-focus-subtle);
+  --color-border-spinner: var(--border-spinner);
+  --color-sort-active: var(--sort-active);
+  --color-sort-idle: var(--sort-idle);
+
+  /* Text */
+  --color-text-primary: var(--text-primary);
+  --color-text-on-primary: var(--text-on-primary);
+  --color-text-button: var(--text-button);
+  --color-text-bubble: var(--text-bubble);
+  --color-text-input: var(--text-input);
+  --color-text-emphasis: var(--text-emphasis);
+  --color-text-hint: var(--text-hint);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-link: var(--text-link);
+  --color-text-soft: var(--text-soft);
+  --color-text-accent: var(--text-accent);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-placeholder: var(--text-placeholder);
+  --color-text-placeholder-dim: var(--text-placeholder-dim);
+  --color-text-faint: var(--text-faint);
+  --color-text-muted: var(--text-muted);
+
+  /* Accent and status */
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-text-on-accent: var(--text-on-accent);
+  --color-error: var(--error);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.small-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.small-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.small-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.small-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+
+.small-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+@keyframes loading-dot {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.loading-dot {
+  animation: loading-dot 900ms ease-in-out infinite;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  margin: 0 !important;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

@@ -51,14 +51,14 @@ export function AppSidebar({
     }
 
     return (
-        <aside className="flex min-h-0 w-52 shrink-0 flex-col border-r border-gray-200 bg-gray-50 p-3 dark:border-[#2e2e2e] dark:bg-[#161616]">
+        <aside className="flex min-h-0 w-52 shrink-0 flex-col border-r border-border bg-bg-accent p-3">
             <nav className="mb-3 space-y-1">
                 <button
                     type="button"
                     onClick={() => navigateToSection("queries")}
                     className={`w-full rounded-md px-3 py-2 text-left text-sm ${activeSection === "queries"
-                        ? "bg-gray-200 text-gray-900 dark:bg-[#2a2a2a] dark:text-[#eeeeee]"
-                        : "text-gray-600 hover:bg-gray-100 dark:text-[#aaaaaa] dark:hover:bg-[#222222]"
+                        ? "bg-bg-accent-light text-text-primary"
+                        : "text-text-accent hover:bg-hover-subtle"
                         }`
                     }
                 >
@@ -69,8 +69,8 @@ export function AppSidebar({
                     type="button"
                     onClick={() => navigateToSection("chat")}
                     className={`w-full rounded-md px-3 py-2 text-left text-sm ${activeSection === "chat"
-                        ? "bg-gray-200 text-gray-900 dark:bg-[#2a2a2a] dark:text-[#eeeeee]"
-                        : "text-gray-600 hover:bg-gray-100 dark:text-[#aaaaaa] dark:hover:bg-[#222222]"
+                        ? "bg-bg-accent-light text-text-primary"
+                        : "text-text-accent hover:bg-hover-subtle"
                         }`
                     }
                 >
@@ -81,8 +81,8 @@ export function AppSidebar({
                     type="button"
                     onClick={() => navigateToSection("documents")}
                     className={`w-full rounded-md px-3 py-2 text-left text-sm ${activeSection === "documents"
-                        ? "bg-gray-200 text-gray-900 dark:bg-[#2a2a2a] dark:text-[#eeeeee]"
-                        : "text-gray-600 hover:bg-gray-100 dark:text-[#aaaaaa] dark:hover:bg-[#222222]"
+                        ? "bg-bg-accent-light text-text-primary"
+                        : "text-text-accent hover:bg-hover-subtle"
                         }`
                     }
                 >
@@ -90,7 +90,7 @@ export function AppSidebar({
                 </button>
             </nav>
 
-            <div className="mb-3 border-t border-gray-200 dark:border-[#2e2e2e]" />
+            <div className="mb-3 border-t border-border" />
 
             {activeSection === "chat" && (<ConversationList />)}
 

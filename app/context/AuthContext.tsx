@@ -50,11 +50,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  useEffect(() => {
-    if (searchParams.get("auth") === "expired") {
-      setUser(null)
-    }
-  }, [searchParams])
+  // A redirect with ?auth=expired means the session is gone: clear the user when that flag appears
+  const isAuthExpired = searchParams.get("auth") === "expired"
+  const [wasAuthExpired, setWasAuthExpired] = useState(false)
+  if (isAuthExpired !== wasAuthExpired) {
+    setWasAuthExpired(isAuthExpired)
+    if (isAuthExpired) setUser(null)
+  }
+  const effectiveUser = isAuthExpired ? null : user
 
   useEffect(() => {
     let cancelled = false;
@@ -102,7 +105,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       clearExpiredAuthParams()
       router.refresh()
     },
-    [clearExpiredAuthParams],
+    [clearExpiredAuthParams, router],
   );
 
   const register = useCallback(
@@ -124,14 +127,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(
     () => ({
-      user,
-      isAuthenticated: user !== null,
+      user: effectiveUser,
+      isAuthenticated: effectiveUser !== null,
       isLoading,
       login,
       register,
       logout,
     }),
-    [user, isLoading, login, register, logout],
+    [effectiveUser, isLoading, login, register, logout],
   );
 
   return (

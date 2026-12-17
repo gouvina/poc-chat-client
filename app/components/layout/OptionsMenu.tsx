@@ -37,33 +37,33 @@ export function OptionsMenu({
             <button
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
-                className="flex w-full items-center justify-between px-3 py-2 transition-colors border-y border-gray-200 dark:border-[#2e2e2e] hover:bg-gray-100 dark:hover:bg-[#222222]"
+                className="flex w-full items-center justify-between px-3 py-2 transition-colors border-y border-border hover:bg-hover-subtle"
             >
                 <div className="flex items-center gap-3">
-                    <span className="text-sm text-gray-500 dark:text-[#888888]">
+                    <span className="text-sm text-text-tertiary">
                         ⚙
                     </span>
 
-                    <span className="text-sm text-gray-500 dark:text-[#888888]">
+                    <span className="text-sm text-text-tertiary">
                         {t('title')}
                     </span>
                 </div>
 
-                <span className={`text-xs text-gray-400 transition-transform duration-200 ${isOpen ? "" : "rotate-180"}`}>
+                <span className={`text-xs text-text-muted transition-transform duration-200 ${isOpen ? "" : "rotate-180"}`}>
                     ▼
                 </span>
             </button>
 
             <div className={`grid transition-all duration-200 ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                 <div className="overflow-hidden">
-                    <div className="bg-gray-50 px-3 py-4 dark:bg-[#161616]">
+                    <div className="bg-bg-accent px-3 py-4">
                         {/* Theme Selector */}
                         <button
                             type="button"
                             onClick={onToggleTheme}
                             className="flex w-full items-center gap-3 rounded-md py-1.5 transition-colors"
                         >
-                            <div className={`relative h-6 w-[52px] rounded-full transition-colors duration-300 ${isDark ? "bg-[#555555]" : "bg-gray-300"}`}>
+                            <div className={`relative h-6 w-[52px] rounded-full bg-bg-toggle transition-colors duration-300`}>
                                 <span className="absolute inset-0 flex items-center justify-between px-1.5 text-[11px]">
                                     <span>🌙</span>
                                     <span>☀️</span>
@@ -74,7 +74,7 @@ export function OptionsMenu({
                                     left-0.5 top-0.5
                                     h-5 w-5
                                     rounded-full
-                                    bg-white
+                                    bg-bg-knob
                                     shadow
                                     transition-transform
                                     duration-300
@@ -82,14 +82,14 @@ export function OptionsMenu({
                                 } />
                             </div>
 
-                            <span className="text-sm text-gray-500 dark:text-[#888888]">
+                            <span className="text-sm text-text-tertiary">
                                 {isDark ? t('darkTheme') : t('lightTheme')}
                             </span>
                         </button>
 
                         {/* Language Selector */}
                         <div className="mt-3 flex items-center justify-between gap-2">
-                            <label htmlFor="language" className="shrink-0 text-sm text-gray-500 dark:text-[#888888]">
+                            <label htmlFor="language" className="shrink-0 text-sm text-text-tertiary">
                                 {t('language')}
                             </label>
 
@@ -97,7 +97,7 @@ export function OptionsMenu({
                                 id="language"
                                 value={locale}
                                 onChange={handleLanguageChange}
-                                className="min-w-0 flex-1 rounded-md border border-gray-200 bg-white px-2 py-1.5 text-xs text-gray-700 outline-none dark:border-[#3a3a3a] dark:bg-[#292929] dark:text-[#cccccc]"
+                                className="min-w-0 flex-1 rounded-md border border-border-input bg-bg-panel px-2 py-1.5 text-xs text-text-secondary outline-none"
                             >
                                 {locales.map((locale) => (
                                     <option key={locale} value={locale}>
@@ -109,15 +109,15 @@ export function OptionsMenu({
 
                         {/* Log Out */}
                         {user ? (
-                            <div className="mt-4 rounded-md bg-white px-2.5 py-2 dark:bg-[#292929]">
-                                <p className="truncate text-xs text-gray-500 dark:text-[#777777]">
+                            <div className="mt-4 rounded-md bg-bg-panel px-2.5 py-2">
+                                <p className="truncate text-xs text-text-placeholder">
                                     {user.email}
                                 </p>
 
                                 <button
                                     type="button"
                                     onClick={onLogout}
-                                    className="mt-2 text-sm text-gray-500 hover:text-gray-800 dark:text-[#888888] dark:hover:text-[#cccccc]"
+                                    className="mt-2 text-sm text-text-tertiary hover:text-text-secondary"
                                 >
                                     {t('signOut')}
                                 </button>

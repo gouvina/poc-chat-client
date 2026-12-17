@@ -24,7 +24,7 @@ export default function QueryClientPage() {
     }
 
     return (
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-white dark:bg-[#1c1c1c]">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-bg">
             <main className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-6 py-6">
                 <div className="flex w-full max-w-2xl flex-1 flex-col justify-center">
                     <QueryInput onSubmit={onSubmit} />
